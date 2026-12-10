@@ -1,0 +1,45 @@
+ENAIRE STUDY CENTER · v2.0
+Convocatoria 2026–2027 · Temario de noviembre 2026
+
+QUÉ DESCARGAR
+1. ENAIRE_PWA_v2.zip: aplicación web instalable (solo código, sin documentos ni preguntas personales).
+2. ENAIRE_Banco_561.enaire: banco inicial de 561 preguntas (343 conceptos/ejercicios, seis preguntas visuales).
+3. Los nueve paquetes ENAIRE_Biblioteca_*.enaire: 13 PDF originales, 521 páginas, texto e imágenes de lectura.
+   No descomprimas los .enaire; son archivos que la aplicación importa directamente.
+   Guárdalos en Archivos > En mi iPad o en una carpeta descargada al dispositivo. No los publiques en una web.
+
+INSTALAR EN IPAD / IPHONE (PWA)
+La app está preparada para instalarse desde un alojamiento HTTPS; todavía no está publicada ni tiene una URL propia.
+Puedes utilizar GitHub Pages para alojar SOLO el código de ENAIRE_PWA_v2.zip. GitHub Pages suele publicar la web en Internet, por eso el banco y los PDF no van dentro del ZIP de la aplicación.
+1. Descomprime ENAIRE_PWA_v2.zip en Archivos. En GitHub crea un repositorio nuevo, por ejemplo enaire-study.
+2. Sube los archivos del ZIP (index.html, app.js, style.css, sw.js, manifest.webmanifest, catalog.json, bank.json vacío, assets.json, iconos) al nivel raíz del repositorio. NO subas ningún archivo .enaire, ni los PDF, ni el HTML autónomo que incluye el banco.
+3. En Settings > Pages, Build and deployment > Source, elige Deploy from a branch. Selecciona main y /(root); guarda.
+4. En Settings > Pages, utiliza la URL HTTPS que GitHub muestre cuando haya publicado. No hay que inventar ni adivinar esa URL.
+5. En Safari del iPad, abre la URL. Pulsa Compartir > Añadir a pantalla de inicio (y Abrir como app web si aparece). Pulsa Añadir.
+6. Abre ENAIRE Study desde su nuevo icono, todavía con internet. En Datos y modo offline, pulsa Verificar aplicación offline. Debe decir App lista offline.
+7. En Biblioteca y estudio, pulsa Importar paquetes .enaire. Selecciona ENAIRE_Banco_561.enaire y los paquetes de biblioteca que quieras. Puedes seleccionar varios. Espera al mensaje de importación; los documentos se guardan en IndexedDB, localmente, sin subir archivos a GitHub.
+8. Confirma que Inicio muestra 561 preguntas y Biblioteca muestra 13/13 documentos y 521/521 páginas. Activa modo avión, cierra y vuelve a abrir desde el icono. Comprueba un examen, una página y una anotación. Si faltara algo, vuelve a conectarte y revisa la instalación.
+
+Enlaces de ayuda:
+https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+https://support.apple.com/es-es/guide/ipad/ipad8f1f7a29/27/ipados/27
+
+OTRA OPCIÓN: ORDENADOR
+Sirve los archivos del ZIP desde localhost: abre una terminal en la carpeta y ejecuta python -m http.server 8765. Abre http://localhost:8765 en el navegador. Importa los mismos paquetes .enaire. Localhost es un contexto seguro para service workers. No es una dirección que puedas abrir desde el iPad si el servidor está en otro equipo: para el iPad necesitas HTTPS.
+También existe un HTML autónomo (ENAIRE_Study_Center_v2_Local.html) que incluye el banco y permite importar los mismos paquetes cuando el navegador admite JavaScript e IndexedDB para archivos locales. El visor de Archivos/ChatGPT de iPadOS puede no ejecutar JavaScript; si falla, usa la PWA HTTPS.
+
+FUNCIONES
+- Simulacro de 50 preguntas, con 4 opciones y una respuesta válida. Selección aleatoria o equilibrada; prioridad a inéditas, sin repetir IDs dentro de la sesión. No es un examen oficial.
+- Practicar por materias (una o varias), 10, 20, 25, 50 o 100 preguntas según disponibilidad, corrección inmediata o al final, filtros por inéditas, falladas, favoritas y dificultad orientativa.
+- Cronómetro, puntuación, penalización configurable, explicación y referencia de tema, página y apartado. La base 8 de la convocatoria fija 50 preguntas y 25 puntos mínimos; no fija duración, penalización ni reparto por temas.
+- Resultados, estadísticas, favoritas y progreso. Las variantes comparten concepto; las preguntas nuevas no se generan con IA local. Se pueden importar bancos nuevos conservando los IDs históricos.
+- Biblioteca de los 10 temas y los 3 documentos de convocatoria; búsqueda de texto, navegación por página/índice, zoom, marcadores y última página. Los PDF originales están intactos y se pueden descargar desde el visor.
+- Subrayado ajustado al texto, rotulador libre, lápiz, notas de texto, borrado y deshacer. En cartas sin texto extraíble, utiliza rotulador libre. El lápiz usa eventos de puntero; Apple Pencil requiere prueba real en iPad.
+- Exportación: el PDF anotado es una copia visual rasterizada de las páginas, con las notas y marcas visibles. No modifica ni sobrescribe el PDF original. La copia de seguridad JSON conserva las anotaciones editables dentro de esta app.
+- Para evitar depender de un motor PDF externo no disponible en este entorno, el visor importa paquetes ya preparados con las páginas y el original; no admite todavía importar un PDF arbitrario suelto. Puedes retirar un documento y volver a importarlo sin perder notas.
+
+COPIAS DE SEGURIDAD Y PRIVACIDAD
+En Datos y modo offline > Exportar progreso guarda un JSON en Archivos. Restaura después de importar el banco. Conserva también los .enaire, ya que el JSON de progreso no contiene los documentos ni el banco inicial. Safari y la PWA pueden tener almacenamientos separados: importa y estudia desde el icono instalado. iPadOS puede liberar datos locales; verifica el modo avión y guarda copias periódicamente. Si actualizas, usa la misma dirección de la app para mantener los datos.
+
+VALIDACIÓN
+Se comprobaron los 13 PDF por hash SHA-256 contra los adjuntos, el número de páginas, el formato de las 521 imágenes de lectura y la estructura del banco. Se ejecutaron 100 simulaciones de selección equilibrada y pruebas de puntuación, prioridad de preguntas inéditas, importación de paquetes y rechazo de archivos inválidos. La prueba integral en navegador quedó bloqueada por el entorno; no se ha verificado la instalación real, las anotaciones táctiles ni la persistencia offline en iPadOS. El banco inicial de 561 preguntas no alcanza aún el objetivo de 2.000 y no es una colección oficial de exámenes.
