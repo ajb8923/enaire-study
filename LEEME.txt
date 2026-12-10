@@ -1,3 +1,13 @@
+ENAIRE STUDY CENTER 3.1 — CORRECCIÓN DE PERSISTENCIA
+
+1. En tu aplicación actual exporta el progreso desde Datos y modo offline. No borres datos de Safari ni desinstales la PWA.
+2. Sustituye TODOS los archivos de este ZIP en el mismo repositorio y la misma dirección HTTPS. No publiques los PDF ni el banco .enaire.
+3. Con conexión, abre la web y la PWA instalada; vuelve a abrir hasta ver v3.1 en el menú.
+4. Si el banco sigue a 0, Biblioteca > Importar .enaire > ENAIRE_Banco_561.enaire (el mismo archivo). Las preguntas conservan sus IDs y el progreso previo se vuelve a relacionar con las asignaturas.
+5. Comprueba 561 preguntas, el historial y el detalle por tema. Activa modo avión y desactiva Wi-Fi, cierra y abre de nuevo, realiza una prueba y verifica que se guarda.
+
+Cambios: recuperación del banco por separado de los PDF, copias del banco en formato texto (IndexedDB y localStorage), guardado redundante del progreso y recuperación por fecha de guardado. No se modifican los IDs, ni los nombres de las bases de datos existentes. Se evita abrir la corrección de un examen si faltan preguntas. Si iPadOS elimina TODO el almacenamiento del sitio será necesario restaurar la copia e importar los archivos de nuevo. La persistencia real se debe verificar en el iPad.
+
 ENAIRE STUDY CENTER 3.0 · Actualización
 
 NOVEDADES
